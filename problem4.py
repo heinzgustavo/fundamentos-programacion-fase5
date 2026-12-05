@@ -1,3 +1,10 @@
+# Función que evalúa si un título cumple ambos criterios
+def cumple_criterios(anio, calificacion, umbral_calificacion, anio_limite):
+    if calificacion >= umbral_calificacion and anio >= anio_limite:
+        return True
+    else:
+        return False
+
 # Matriz con formato: [Título, Año de lanzamiento, Calificación (1 a 10), Género]
 catalogo = [
     ["Dune: Parte Dos", 2024, 8.8, "Ciencia Ficción"],
@@ -13,16 +20,15 @@ catalogo = [
 umbral_calificacion = 8.0
 anio_limite = 2020
 
-# Inicializamos el contador en cero antes de recorrer la matriz
+# Inicializamos el contador en cero
 contador = 0
 
-# Recorremos cada fila de la matriz catalogo
+# Recorremos cada fila de la matriz y llamamos a la función en cada vuelta
 for fila in catalogo:
     anio = fila[1]
     calificacion = fila[2]
     
-    # Verificamos si cumple ambas condiciones al mismo tiempo
-    if calificacion >= umbral_calificacion and anio >= anio_limite:
+    if cumple_criterios(anio, calificacion, umbral_calificacion, anio_limite):
         contador = contador + 1
 
 # Mostramos el resultado final en pantalla
